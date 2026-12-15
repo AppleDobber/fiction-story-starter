@@ -1,0 +1,13 @@
+{
+  "clocks": [
+    {
+      "id": "example_clock",
+      "name": "Example Countdown (replace when seeding scenario)",
+      "current": 4,
+      "max": 4,
+      "at_zero": "Describe the concrete world event triggered at 0.",
+      "visibility": "hidden",
+      "active": false
+    }
+  ]
+}

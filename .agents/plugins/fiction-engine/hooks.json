@@ -1,0 +1,12 @@
+{
+  "fiction-turn-tracker": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 ./scripts/turn_tracker.py",
+        "timeout": 5
+      }
+    ]
+  }
+}
