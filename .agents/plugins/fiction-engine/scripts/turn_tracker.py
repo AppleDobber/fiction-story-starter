@@ -10,11 +10,17 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
 AUDIT_CADENCE = 10
+HIGH_LOAD_THRESHOLD = 7
+STATE_LINE_RE = re.compile(
+    r"Physical load:\s*(\d+)\s*/\s*10\s*\|\s*Mental load:\s*(\d+)\s*/\s*10\s*\|\s*Active degradations:\s*(.+)",
+    re.I,
+)
 
 
 def _emit(payload: dict[str, Any]) -> None:
@@ -48,6 +54,38 @@ def _find_canon_dir(cwd: str, workspace_paths: list[str]) -> Path | None:
         if candidate.is_dir():
             return candidate
     return None
+
+
+def _scan_npc_loads(canon_dir: Path) -> list[str]:
+    npcs_dir = canon_dir / "npcs"
+    if not npcs_dir.is_dir():
+        return []
+    alerts: list[str] = []
+    for path in sorted(npcs_dir.glob("*.md")):
+        if path.name.startswith("_"):
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        match = STATE_LINE_RE.search(text)
+        if not match:
+            continue
+        phys = int(match.group(1))
+        ment = int(match.group(2))
+        degs = match.group(3).strip().strip("`")
+        has_deg = bool(degs) and degs.lower() not in {"none", "none.", "n/a", "[none / list]"}
+        if phys >= HIGH_LOAD_THRESHOLD or ment >= HIGH_LOAD_THRESHOLD or has_deg:
+            label = path.stem.replace("_", " ").replace("-", " ").title()
+            parts: list[str] = []
+            if phys >= HIGH_LOAD_THRESHOLD:
+                parts.append(f"Phys {phys}/10")
+            if ment >= HIGH_LOAD_THRESHOLD:
+                parts.append(f"Ment {ment}/10")
+            if has_deg:
+                parts.append(f"Active: {degs}")
+            alerts.append(f"{label} ({', '.join(parts)})")
+    return alerts
 
 
 def main() -> None:
@@ -134,7 +172,15 @@ def main() -> None:
         if imminent_clocks:
             notices.append("IMMINENT CLOCKS: " + "; ".join(imminent_clocks))
 
-    # 2. Periodic 10-turn canon audit trigger
+    # 2. Check high NPC stress loads or active degradations in <story>/canon/npcs/*.md
+    npc_alerts = _scan_npc_loads(canon_dir)
+    if npc_alerts:
+        notices.append(
+            "NPC DEGRADED / HIGH LOAD (apply behavioral effects backstage, never print numbers): "
+            + "; ".join(npc_alerts)
+        )
+
+    # 3. Periodic 10-turn canon audit trigger
     if turn_count > 0 and turn_count % AUDIT_CADENCE == 0:
         notices.append(
             f"TURN {turn_count} AUDIT DUE: Activate the `world-audit` skill and reconcile "

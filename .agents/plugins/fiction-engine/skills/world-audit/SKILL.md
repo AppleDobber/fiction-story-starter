@@ -17,7 +17,7 @@ Run this workflow every 10 turns, at session end, before starting a fresh arc co
    - `canon/state.md`: Reconcile positions, injuries, fatigue, inventory, and elapsed time.
    - `canon/knowledge.md`: Verify every new fact learned has a source and timestamp; prune outdated assumptions only when a character actually revised them.
    - `canon/clocks.json`: Check all active clocks; any clock at `0` must have its consequence scheduled in `canon/ledger.md` or resolved in-scene.
-   - `canon/npcs/`: Update behavioral standing, spent resources, and off-screen project progress for every active NPC.
+   - `canon/npcs/`: Reconcile `Current state` (`Physical load`, `Mental load`, `Active degradations`), apply `Recovery & regulation` decay if earned in-fiction, log completed/stalled `LONG-TERM GOAL` `Steps` and their costs, and update `Standing toward PC` (`Current posture`, `Observed history`, `Will risk`, `Will refuse / breaking point`) for every active NPC.
    - `canon/institutions.md`: Advance institutional calendars and pressure.
    - `canon/ledger.md`: Promote overdue delayed consequences into active pressure.
    - `canon/gm_secrets.md`: Confirm no veiled payload leaked prematurely; log any newly exposed tells.
