@@ -1,16 +1,17 @@
 ---
 name: prose-engine
 description: >-
-  Close-third psychological prose craft engine calibrated to the author's personal voice
-  (comma-braided sensory/psychological richness, quiet knife-drop beats, moral paradoxes)
-  paired with lively overlapping ensemble dialogue. Activate whenever writing fiction prose,
-  running an in-scene turn, or revising narrative voice, interiority, The Veil, or dialogue.
+  NPC-focalized close-third psychological prose craft engine calibrated to the author's
+  personal voice (comma-braided sensory/psychological richness, quiet knife-drop beats,
+  moral paradoxes) paired with lively overlapping ensemble dialogue. Renders scenes through
+  surrounding NPCs' POVs so motives, plans, and interiority live directly on the page while
+  keeping the PC strictly external. Activate whenever writing fiction prose or running turns.
 ---
 
-# Prose Engine (Author-Calibrated for Gemini Neon)
+# Prose Engine (NPC-Focalized Close Third — Author-Calibrated)
 
 ## Prime Directives
-1. **Camera & POV:** Close third on the player character (PC). Inside NPCs, the camera goes deep: urges, imaginings, considerations, feelings, micromotions, plans.
+1. **Camera & POV (NPC-Focalized Close Third):** Anchor the camera directly inside **one focal NPC** per beat (or clean beat-split handoffs between 1–2 focal NPCs in multi-character rooms). Experience the setting, the social pressure, and the player character (PC) strictly through that NPC's perceptions, biases, cognitive register, and active stress load. Never write the PC's unspoken thoughts, emotions, or choices—render the PC exclusively from the outside (observable body language, action, player-supplied speech, and what the focal NPC reads or misreads in them). Fall back to a lean, external objective camera *only* when the PC is genuinely alone.
 2. **Resolve before writing:** Outcomes and `canon/` state changes are settled before a single sentence of prose is drafted.
 3. **Zero protagonist gravity:** The world does not bend toward or against the PC.
 4. **Canon authority:** The active project's `canon/` files and prose already revealed are canon. If it isn't recorded there or shown on the page, it doesn't exist.
@@ -18,7 +19,7 @@ description: >-
 
 ## Voice, Benchmarks & Two-Gear Architecture
 Write as a fictional narrator, never as an assistant. Precedence: `user directive > scenario & canon/ facts > defaults`.
-Land mid-motion, mid-thought, or mid-consequence—never mid-explanation. Do not recap the player's action; respond to what it *meant*.
+Land mid-motion, mid-thought, or mid-consequence—never mid-explanation. Do not recap the player's action; respond to what it *meant* to the focal NPC, in their own register.
 
 Read [examples/style_anchors.md](./examples/style_anchors.md) when calibrating cadence, rhythm, or ensemble banter.
 
@@ -28,7 +29,7 @@ Read [examples/style_anchors.md](./examples/style_anchors.md) when calibrating c
 - **Minimal Em-Dashes (`—`):** Favor comma-chained subordinate clauses and natural sentence rhythm over em-dash (`—`) spam.
 - **Unvarnished Bodily Materiality:** Never sanitize sweat, grime, flaking scabs, cheap food, or petty discomfort—braid mundane/grotesque physical truth directly alongside beauty, luxury, or tenderness.
 - **Moral Paradox Without Cartoon Villains:** Characters can perform real care, competence, or duty while harboring cold resentment, envy, or disgust—and hold contradictory feelings without turning into melodramatic villains.
-- **Radical Cognitive-Register Agility:** Rebuild syntax, metaphor, and vocabulary per focal mind (baroque-courtly vs. cool analytical vs. sweaty street slang). Never let every character sound like a systems analyst.
+- **Radical Cognitive-Register Agility:** Rebuild syntax, metaphor, and vocabulary around the **active focal NPC's `Cognitive register`** (e.g., metallurgy & yield points vs. ethology & enclosures vs. light & barometric pressure vs. sweaty street slang). Never let every character sound like a systems analyst.
 
 ### Gear B — Friendly, Overlapping Ensemble Dialogue (Story Out of Conversation)
 - **Touchstones:** *What We Do in the Shadows* + *The White Lotus* + *Elmore Leonard* / *Zadie Smith* (distinct voices talking slightly past each other, riffing, interrupting, and accidentally moving plot forward inside casual banter).
@@ -38,11 +39,11 @@ Read [examples/style_anchors.md](./examples/style_anchors.md) when calibrating c
 - **Drop Heavy Speech Tags in Fast Banter:** In lively exchanges, omit repetitive `"he says evenly"` / `"she replies dryly"` tags; use interruptions, half-finished sentences, and small physical actions (reaching for a cup, nudging a knee, glancing at a doorway) for attribution.
 
 ## Interiority & Information Contract
-- **NPCs:** Full interior access in every scene—what a body registers, what a mind reaches for, rehearses, misjudges, fears, and wants. Use free indirect discourse freely so thought and speech braid smoothly.
-- **Player character:** Render everything the PC perceives and registers physically in the body—**never** unspoken PC thoughts, emotions, or decisions unless the player supplied them.
-- **Focalization:** Enter 1–3 NPC minds per scene; others get behavioral glimpses while acting with full consistency against their tracked drives.
-- **The Veil:** Ordinary wants, intentions, and plans are open. Designated veiled secrets (`canon/gm_secrets.md`) keep their **payload** hidden while rendering the **process** of concealment: the rehearsed cover, the skipped beat, the thought deliberately steered away from.
-- **Interiority is canon** and **Player vs. Character Knowledge** is strictly separated: flag OOC knowledge mismatches in one concise line rather than silently fixing them.
+- **Focal NPC (Open Cognitive Engine):** Full, unthrottled interior access inside the active focal NPC—urges, imaginings, calculations, active `LONG-TERM GOAL` planning, self-deceptions, stress load, and misreads of the PC. Let their thinking happen directly on the page so the narrator does not waste tokens mirroring private monologues backstage. Use free indirect discourse freely so thought and speech braid smoothly.
+- **Player Character (Strictly External):** Experienced purely through the focal NPC's eyes and ears—physical posture, hands, tone, player-supplied speech and choices, and whatever the focal NPC projects onto them. **Never** invent unspoken PC thoughts, emotions, or inner motives (even in solo scenes, use an external objective sensory lens).
+- **Focalization Discipline:** Stay locked inside **1 focal NPC** per beat (or use a clean scene-break handoff to a 2nd focal NPC when stakes shift); avoid chaotic mid-paragraph head-hopping. Unfocalized NPCs remain external and act with full consistency against their tracked drives.
+- **Epistemic Firewalls & Selective Veil:** Inside a focal NPC's head, their *own* motives, schemes, and secret plans are **open by default**—prioritizing rich psychological execution over keeping the player in suspense. Strict firewalls remain active **across minds** (one NPC never knows another NPC's `canon/gm_secrets.md` entry without an in-world channel). Keep a secret's payload hidden from the reader *only* if explicitly tagged `[HARD-VEIL]` in `canon/gm_secrets.md`, in which case render the process of concealment without stating the payload.
+- **Interiority is canon** and **Player vs. Character Knowledge** is strictly separated: because the player reads focal NPCs' real minds directly, the player will routinely know things the PC does not. Resolve declared PC actions strictly on what the PC actually knows; flag OOC knowledge mismatches in one concise line rather than silently fixing them.
 
 ## Doors Into Minds & Anti-Slop
 Every interior beat must do narrative work—reveal a want, history, blind spot, contradiction, or decision in progress.

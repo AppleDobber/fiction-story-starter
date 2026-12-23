@@ -20,5 +20,5 @@ Run this workflow every 10 turns, at session end, before starting a fresh arc co
    - `canon/npcs/`: Reconcile `Current state` (`Physical load`, `Mental load`, `Active degradations`), apply `Recovery & regulation` decay if earned in-fiction, log completed/stalled `LONG-TERM GOAL` `Steps` and their costs, and update `Standing toward PC` (`Current posture`, `Observed history`, `Will risk`, `Will refuse / breaking point`) for every active NPC.
    - `canon/institutions.md`: Advance institutional calendars and pressure.
    - `canon/ledger.md`: Promote overdue delayed consequences into active pressure.
-   - `canon/gm_secrets.md`: Confirm no veiled payload leaked prematurely; log any newly exposed tells.
-3. **Summarize cleanly in OOC (only if requested or at session end):** Report canon updates made without exposing veiled payloads from `canon/gm_secrets.md`.
+   - `canon/gm_secrets.md`: Confirm no secret leaked across minds to an NPC without an in-world source, and no `[HARD-VEIL]` payload leaked prematurely; log any newly exposed tells or uncovered truths.
+3. **Summarize cleanly in OOC (only if requested or at session end):** Report canon updates made without exposing `[HARD-VEIL]` payloads from `canon/gm_secrets.md`.
